@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <AssemblyName>KJJG-OneDrive-Diskas</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net48</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="KJJG.Fluent.monitor.png" />
+    <None Remove="KJJG.Fluent.Yellow.monitor.png" />
+    <None Remove="KJJG.Fluent.paper.png" />
+    <None Remove="KJJG.Fluent.Yellow.paper.png" />
+    <None Remove="KJJG.Fluent.photo.png" />
+    <None Remove="KJJG.Fluent.Yellow.photo.png" />
+    <None Remove="KJJG.Fluent.lock.png" />
+    <None Remove="KJJG.Fluent.Yellow.lock.png" />
+    <None Remove="KJJG.Fluent.people.png" />
+    <None Remove="KJJG.Fluent.Yellow.people.png" />
+    <None Remove="KJJG-Recycle.ico" />
+    <EmbeddedResource Include="KJJG.Fluent.monitor.png" LogicalName="KJJG.Fluent.monitor.png" />
+    <EmbeddedResource Include="KJJG.Fluent.Yellow.monitor.png" LogicalName="KJJG.Fluent.Yellow.monitor.png" />
+    <EmbeddedResource Include="KJJG.Fluent.paper.png" LogicalName="KJJG.Fluent.paper.png" />
+    <EmbeddedResource Include="KJJG.Fluent.Yellow.paper.png" LogicalName="KJJG.Fluent.Yellow.paper.png" />
+    <EmbeddedResource Include="KJJG.Fluent.photo.png" LogicalName="KJJG.Fluent.photo.png" />
+    <EmbeddedResource Include="KJJG.Fluent.Yellow.photo.png" LogicalName="KJJG.Fluent.Yellow.photo.png" />
+    <EmbeddedResource Include="KJJG.Fluent.lock.png" LogicalName="KJJG.Fluent.lock.png" />
+    <EmbeddedResource Include="KJJG.Fluent.Yellow.lock.png" LogicalName="KJJG.Fluent.Yellow.lock.png" />
+    <EmbeddedResource Include="KJJG.Fluent.people.png" LogicalName="KJJG.Fluent.people.png" />
+    <EmbeddedResource Include="KJJG.Fluent.Yellow.people.png" LogicalName="KJJG.Fluent.Yellow.people.png" />
+    <EmbeddedResource Include="KJJG-Recycle.ico" LogicalName="KJJG-Recycle.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+</Project>
+

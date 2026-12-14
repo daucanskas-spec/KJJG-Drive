@@ -1,0 +1,19 @@
+﻿using System;
+using System.IO;
+using System.Reflection;
+class Test{
+ static void Main(){
+ var t=Assembly.LoadFrom("bin/Release/net48/KJJG-OneDrive-Diskas.exe").GetType("MiestasDrive.CloudMount");
+ foreach(var c in t.Assembly.GetType("MiestasDrive.MultiCloudWindow").GetConstructors((BindingFlags)62)) System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(c.MethodHandle); var f=t.GetMethod("EnsurePersonal",BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic);
+ System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(t.GetMethod("Mount",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).MethodHandle);
+ string r=Directory.CreateDirectory(Guid.NewGuid().ToString()).FullName;
+ string p=Path.Combine(r,"Mano failai");
+ Action<string> run=s=>f.Invoke(null,new object[]{r,s});
+ run("drive");if(Directory.Exists(p))throw new Exception();
+ run("onedrive");if(!Directory.Exists(p))throw new Exception();
+ File.WriteAllText(p+"/test","abc");run("onedrive");if(File.ReadAllText(p+"/test")!="abc")throw new Exception();
+ Directory.Move(p,p+"2");File.WriteAllText(p,"xyz");run("onedrive");if(File.ReadAllText(p)!="xyz")throw new Exception();
+ Console.WriteLine("4 tests OK");
+ }}
+
+
