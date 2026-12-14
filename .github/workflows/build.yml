@@ -1,0 +1,41 @@
+name: Windows build and tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build .NET Framework 4.8 application
+        run: dotnet build KJJG-Drive.csproj -c Release --source https://api.nuget.org/v3/index.json
+      - name: Run four isolated folder tests
+        shell: pwsh
+        run: |
+          Copy-Item FolderTests.cs.txt obj\FolderTests.cs
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /out:obj\FolderTests.exe obj\FolderTests.cs
+          if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed' }
+          & .\obj\FolderTests.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Folder tests failed' }
+      - name: Collect unsigned test build
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path staging
+          Copy-Item bin/Release/net48/KJJG-OneDrive-Diskas.exe,Prisijungimas.html,LICENSE,Fluent-UI-System-Icons-LICENSE.txt,README.md,PRIVACY.md staging/
+          Get-FileHash staging/*.exe -Algorithm SHA256 | Format-List
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KJJG-Drive-unsigned-test
+          path: staging/
+          if-no-files-found: error
+          retention-days: 14
