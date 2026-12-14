@@ -39,3 +39,15 @@ Sign-in, remounting after restart, backups and uninstallation still need testing
 ## Licencija / License
 
 [MIT](LICENSE) · [Microsoft Fluent UI System Icons](Fluent-UI-System-Icons-LICENSE.txt)
+
+
+## Code signing policy
+
+**LT** · Šiuo metu skelbiame tik nepasirašytą bandomąjį klientą kūrėjams. Jis nėra skirtas darbui su tikrais failais. [Privatumo politika](PRIVACY.md).
+
+**EN** · The developer preview is unsigned. The project is seeking SignPath approval. No certificate has been issued for this project. The proposed signing arrangement is free code signing by [SignPath.io](https://signpath.io/) with a certificate from the [SignPath Foundation](https://signpath.org/).
+
+- Source maintainer, reviewer and proposed signing approver: [daucanskas-spec](https://github.com/daucanskas-spec).
+- External contributions require maintainer review. Each signing request requires manual approval after a successful Windows build and tests.
+- Signing scope: the KJJG Drive client built from this repository. Third-party binaries are excluded.
+- [Privacy policy](PRIVACY.md) · [Windows build and tests](https://github.com/daucanskas-spec/KJJG-Drive/actions/workflows/build.yml)
