@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>{{ if .OK }}Prisijungimas patvirtintas{{ else }}Prisijungimas nebaigtas{{ end }} · KJJG</title>
+  <style>
+    :root { color-scheme: light; font-family: "Segoe UI", system-ui, sans-serif; color: #2a1922; background: #f8f3f4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 5%, #f0d7e1, transparent 62%); }
+    main { width: min(100%, 550px); background: white; border: 1px solid #dfc7d0; border-radius: 22px; box-shadow: 0 16px 48px #4a10261a; overflow: hidden; }
+    header { display: flex; align-items: center; gap: 12px; padding: 20px 28px; border-bottom: 1px solid #f1e4e9; color: #4a1026; font-weight: 650; }
+    .brand { display: grid; place-items: center; width: 42px; height: 36px; border-radius: 9px; background: #70233d; color: white; font-size: .72rem; }
+    section { padding: clamp(24px, 6vw, 40px); }
+    .symbol { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #e0f5eb; color: #146447; font-size: 1.65rem; font-weight: 700; }
+    .error { background: #fff0dc; color: #873e10; }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.15rem); line-height: 1.18; letter-spacing: -.025em; margin: 18px 0 10px; }
+    p { margin: 0; line-height: 1.6; color: #694e59; }
+    footer { border-top: 1px solid #f1e4e9; padding: 16px 28px; font-size: .875rem; color: #694e59; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><span class="brand">KJJG</span> Drive</header>
+    <section>
+      {{ if .OK }}
+      <div class="symbol" aria-hidden="true">✓</div>
+      <h1>Prisijungimas patvirtintas</h1>
+      <p>Užverkite šį skirtuką ir grįžkite į KJJG Drive programą. Joje matysite disko prijungimo būseną.</p>
+      {{ else }}
+      <div class="symbol error" aria-hidden="true">!</div>
+      <h1>Prisijungimas nebaigtas</h1>
+      <p>Grįžkite į KJJG Drive programą ir bandykite prisijungti dar kartą.</p>
+      {{ end }}
+    </section>
+    <footer>Kauno Jono Jablonskio gimnazija</footer>
+  </main>
+</body>
+</html>
+
